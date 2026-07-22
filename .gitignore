@@ -1,0 +1,29 @@
+# segredos
+.env
+.env.local
+*.key
+
+# cache do coletor
+.cache/
+pncp_cache/
+pdfs/
+pdftxt/
+pagtxt/
+*.log
+
+# python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# node
+node_modules/
+.next/
+dist/
+build/
+
+# dados brutos / saídas
+*.xlsx
+contratos_*.json
+!supabase/seed.sql

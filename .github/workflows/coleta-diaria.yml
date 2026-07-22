@@ -1,0 +1,37 @@
+# Coloque em .github/workflows/coleta-diaria.yml
+# Roda o coletor todo dia e grava no Supabase. Configure os secrets no repositório.
+name: coleta-diaria
+on:
+  schedule:
+    - cron: '0 9 * * *'      # 09:00 UTC ~ 06:00 BRT, diariamente
+  workflow_dispatch: {}       # permite rodar manualmente pelo botão
+
+jobs:
+  coletar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Dependências de sistema (PDF/OCR)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y poppler-utils tesseract-ocr tesseract-ocr-por libreoffice
+      - name: Instalar
+        run: |
+          cd collector
+          pip install -r requirements.txt
+      - name: Rodar coleta (todos os perfis ativos)
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE: ${{ secrets.SUPABASE_SERVICE_ROLE }}
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          DIGEST_TO: ${{ secrets.DIGEST_TO }}
+          WHATSAPP_PROVIDER: ${{ secrets.WHATSAPP_PROVIDER }}
+          ZAPI_INSTANCE: ${{ secrets.ZAPI_INSTANCE }}
+          ZAPI_TOKEN: ${{ secrets.ZAPI_TOKEN }}
+          ALERT_WHATSAPP_TO: ${{ secrets.ALERT_WHATSAPP_TO }}
+        run: |
+          cd collector
+          python -m collector.run --todos-perfis --notificar
