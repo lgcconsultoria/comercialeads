@@ -34,4 +34,10 @@ jobs:
           ALERT_WHATSAPP_TO: ${{ secrets.ALERT_WHATSAPP_TO }}
         run: |
           cd collector
+          if [ -z "$SUPABASE_URL" ] || [ -z "$SUPABASE_SERVICE_ROLE" ]; then
+            echo "::warning::SUPABASE_URL / SUPABASE_SERVICE_ROLE não configurados — pulando a coleta."
+            echo "Configure os secrets do repositório (Settings → Secrets and variables → Actions)"
+            echo "para ativar a coleta diária. Ver PROGRESS.md."
+            exit 0
+          fi
           python -m collector.run --todos-perfis --notificar

@@ -39,5 +39,12 @@ cd collector && pip install -r requirements.txt && python -m collector.run --per
 
 ## Status
 
-Esqueleto de especificação + código de coleta validado. O Claude Code constrói a
-partir daqui, seguindo os milestones do `CLAUDE.md`.
+- **M1 — Fundação de dados: construído.** Coletor em [`collector/`](./collector)
+  portado do `reference-code/`, gravando via Supabase com upsert idempotente e
+  emissão de `lead_eventos` na primeira aparição de cada contrato. Testes offline
+  passando (`cd collector && pytest -q`). Falta o aceite contra um projeto Supabase
+  real + PNCP ao vivo (roda no GitHub Actions). Ver [`PROGRESS.md`](./PROGRESS.md).
+- **M2 — Busca:** base pronta no banco (`search_contratos` em
+  `supabase/schema.sql`, com todos os filtros incl. intervalo de data de
+  assinatura). Falta expor via API/RPC e o painel.
+- **M3–M7:** a construir, seguindo os milestones do `CLAUDE.md`.

@@ -1,0 +1,21 @@
+# CI dos testes do coletor — roda em cada push/PR e valida a lógica pura
+# (parsing do controle, prova aritmética do valor unitário, dedup/filtragem).
+name: tests
+on:
+  push:
+  pull_request:
+
+jobs:
+  pytest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Instalar dependências
+        run: pip install -r collector/requirements.txt
+      - name: Rodar testes
+        run: |
+          cd collector
+          python -m pytest -q
